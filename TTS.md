@@ -2,8 +2,8 @@
 
 *This document describes how to integrate the Trinity Audio Player into a page as well as how to configure and control it*
 
-> Updated: Aug 20, 2026
-> Document version: 4.7
+> Updated: Dec 10, 2026
+> Document version: 4.8
 
 ## Integration
 
@@ -291,6 +291,7 @@ Each method has `getSignature()` method that returns its signature.
 | api.setVolume(volume, playerId)       | Function | Set audio volume for player                                                                                                                                                                                                            |
 | api.getVolume(playerId)               | Function | Get audio volume for player                                                                                                                                                                                                            |
 | api.setMuted(isMuted, playerId)       | Function | Mute/unmute player                                                                                                                                                                                                                     |
+| api.setThemeAppearance(themeAppearance, playerId) | Function | Set the player theme appearance to `dark` or `light`, e.g. when the page switches its own theme without a reload. Overrides the unit's appearance setting                                                                   |
 | api.setCurrentTime(time, playerId)    | Function | Seek audio to specific position. Time in seconds                                                                                                                                                                                       |
 | api.getCurrentTime(playerId)          | Function | Get current audio progress time                                                                                                                                                                                                        |
 | [api.getMetadata](#api.getmetadata)() | Function | Get currently playing article's metadata                                                                                                                                                                                               |

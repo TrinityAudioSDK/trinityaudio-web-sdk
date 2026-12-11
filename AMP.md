@@ -53,8 +53,6 @@ For the full list of parameters see [TTS player documentation](https://trinity-a
 
 `language` ==> `data-param-language`
 
-`voiceGender` ==> `data-param-voice-gender`
-
 `publisherUserId` ==> `data-param-publisher-user-id`
 
 `multipleArticlesAlg` ==> `data-param-multiple-articles-alg`
@@ -71,7 +69,6 @@ For the full list of parameters see [TTS player documentation](https://trinity-a
     data-param-url="[CONTENT_URL]"
     data-param-abtest="[AB_TEST_NAME]"
     data-param-language="es"
-    data-param-voice-gender="f"
     data-param-publisher-user-id="[USER_ID]"
     data-param-multiple-articles-alg="byContentStarted"
     data-param-ad-max-duration-allowed="30"

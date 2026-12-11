@@ -2,8 +2,8 @@
 
 *This document describes how to integrate Pulse Player into a page, how to configure and control it*
 
-> Updated: Dec 5, 2024
-> Document version: 2.6
+> Updated: Oct 5, 2026
+> Document version: 2.7
 
 ## Integration
 
@@ -68,6 +68,11 @@ settings in your campaign for all players.
 | language                           | i18n                                                                                                                | +                        | en, it, uk, etc                                                      |
 | expandedURL                        | custom link for expand icon in top right. By default - it's playlist share URL based on playlist hash               | -                        |                                                                      |
 | expandedURLTarget                  | Where to open expanded link. By default it's open in a new tab (_blank). But can be open on the same page (_parent) | -                        | _blank (default, new tab), _parent (same page where Pulse player is) |
+| locked                             | Turn the free listens lock on (1) or bypass it (0)                                                                  | +                        | 1/0                                                                  |
+| freeListens                        | Free listens per period before the lock appears                                                                     | +                        | number, e.g. 2                                                       |
+| subscribeURL                       | Encoded URL of your subscribe page, opened by Subscribe on the lock                                                 | +                        |                                                                      |
+| loginURL                           | Encoded URL of your login page, opened by Sign In on the lock                                                       | +                        |                                                                      |
+| lockLinkTarget                     | Where Subscribe / Sign In open                                                                                      | +                        | _top (default, same page), _blank (new tab)                          |
 
 ## API
 
@@ -90,6 +95,7 @@ Each method has `getSignature()` method that returns its signature.
 | api.getVolume(playerId)            | Function | Get audio volume for player                                                                                                                                                                |
 | api.setCurrentTime(time, playerId) | Function | Set current audio position in seconds                                                                                                                                                      |
 | api.getCurrentTime(playerId)       | Function | Get current audio position in seconds                                                                                                                                                      |
+| api.setLocked(isLocked, playerId)  | Function | `false` bypasses the free listens lock without a re-render (hides the lock and the badge, stops counting), `true` applies it again. Kept for a player created later by `createPlayer` |
 | players                            | Object   | Players configuration                                                                                                                                                                      |
 | players[playerId]                  | Object   | Configuration of a player under a certain Id                                                                                                                                               |
 | isLoaded                           | Boolean  | indicates if the Trinity initial script has been loaded                                                                                                                                    |
@@ -121,6 +127,7 @@ Each method has `getSignature()` method that returns its signature.
 | TRINITY_PULSE.message.browseModeToggleView              | When player toggle from one view mode to another. Used only when toggleMode is used                                                                                   |
 | TRINITY_PULSE.message.browseModeToggleViewTransitionEnd | When toggleMode is used and animation is enabled, fires when animation is finished                                                                                    |
 | TRINITY_PULSE.message.playedAllTracks                   | When all tracks were played                                                                                                                                           |
+| TRINITY_PULSE.message.lockLinkClicked                   | Subscribe or Log in clicked on the lock, `message: {link: 'subscribe' \| 'login'}`. The player opens the configured URL itself                                        |
 
 #### Encode parameters
 
